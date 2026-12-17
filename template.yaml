@@ -1,0 +1,182 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+
+Description: Blanket Run - Volunteer Blanket Distribution Platform
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Timeout: 15
+    MemorySize: 128
+    CodeUri: backend/
+    Environment:
+      Variables:
+        BUNDLES_TABLE: !Ref BundlesTable
+        CLAIMS_TABLE: !Ref ClaimsTable
+        SHELTER_REQUESTS_TABLE: !Ref ShelterRequestsTable
+
+Resources:
+
+  # DynamoDB Tables
+
+  BundlesTable:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      TableName: !Sub '${AWS::StackName}-Bundles'
+      BillingMode: PAY_PER_REQUEST
+      SSESpecification:
+        SSEEnabled: true
+      AttributeDefinitions:
+        - AttributeName: bundleId
+          AttributeType: S
+      KeySchema:
+        - AttributeName: bundleId
+          KeyType: HASH
+
+  ClaimsTable:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      TableName: !Sub '${AWS::StackName}-Claims'
+      BillingMode: PAY_PER_REQUEST
+      SSESpecification:
+        SSEEnabled: true
+      AttributeDefinitions:
+        - AttributeName: claimId
+          AttributeType: S
+      KeySchema:
+        - AttributeName: claimId
+          KeyType: HASH
+
+  ShelterRequestsTable:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      TableName: !Sub '${AWS::StackName}-ShelterRequests'
+      BillingMode: PAY_PER_REQUEST
+      SSESpecification:
+        SSEEnabled: true
+      AttributeDefinitions:
+        - AttributeName: requestId
+          AttributeType: S
+      KeySchema:
+        - AttributeName: requestId
+          KeyType: HASH
+
+  # API Gateway
+
+  BlanketRunApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      StageName: $default
+      CorsConfiguration:
+        AllowOrigins:
+          - '*'
+        AllowHeaders:
+          - content-type
+        AllowMethods:
+          - GET
+          - POST
+          - OPTIONS
+
+  # Lambda Functions
+
+  GetBundlesFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: get_bundles.lambda_handler
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref BundlesTable
+      Events:
+        GetBundles:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref BlanketRunApi
+            Path: /bundles
+            Method: GET
+
+  ClaimBundleFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: claim_bundle.lambda_handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref BundlesTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref ClaimsTable
+      Events:
+        ClaimBundle:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref BlanketRunApi
+            Path: /bundles/{bundleId}/claim
+            Method: POST
+
+  CreateShelterRequestFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: create_shelter_request.lambda_handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref ShelterRequestsTable
+      Events:
+        CreateShelterRequest:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref BlanketRunApi
+            Path: /shelter-requests
+            Method: POST
+
+  ListShelterRequestsFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: list_shelter_requests.lambda_handler
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref ShelterRequestsTable
+      Events:
+        ListShelterRequests:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref BlanketRunApi
+            Path: /shelter-requests
+            Method: GET
+
+  # Retrieve recent claims for the dashboard
+
+  ListClaimsFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: list_claims.lambda_handler
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref ClaimsTable
+      Events:
+        ListClaims:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref BlanketRunApi
+            Path: /claims
+            Method: GET
+
+# Stack Outputs
+
+Outputs:
+
+  BlanketRunApiUrl:
+    Description: API Gateway endpoint URL
+    Value: !Sub 'https://${BlanketRunApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}'
+
+  BundlesTableName:
+    Value: !Ref BundlesTable
+
+  ClaimsTableName:
+    Value: !Ref ClaimsTable
+
+  ShelterRequestsTableName:
+    Value: !Ref ShelterRequestsTable
