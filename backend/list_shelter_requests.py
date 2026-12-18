@@ -1,11 +1,24 @@
 import json
 import logging
+from decimal import Decimal
 
 from db import shelter_requests_table
 
 # Configure logging for debugging.
 logger = logging.getLogger()
 logger.setLevel(logging.INFO)
+
+
+# Convert DynamoDB Decimal values into JSON-compatible numbers.
+def json_serializer(value):
+    if isinstance(value, Decimal):
+        if value % 1 == 0:
+            return int(value)
+        return float(value)
+
+    raise TypeError(
+        f"Unsupported JSON value: {type(value).__name__}"
+    )
 
 
 # Create a consistent JSON response for the API.
@@ -15,7 +28,7 @@ def response(status_code, body):
         "headers": {
             "Content-Type": "application/json"
         },
-        "body": json.dumps(body)
+        "body": json.dumps(body, default=json_serializer)
     }
 
 

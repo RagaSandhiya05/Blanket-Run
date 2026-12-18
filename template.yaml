@@ -11,6 +11,9 @@ Globals:
     CodeUri: backend/
     Environment:
       Variables:
+        # Empty by default for normal AWS deployment.
+        # SAM local overrides this with env.local.json.
+        DYNAMODB_ENDPOINT_URL: ''
         BUNDLES_TABLE: !Ref BundlesTable
         CLAIMS_TABLE: !Ref ClaimsTable
         SHELTER_REQUESTS_TABLE: !Ref ShelterRequestsTable

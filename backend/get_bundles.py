@@ -1,5 +1,7 @@
 import json
 import logging
+from decimal import Decimal
+
 from boto3.dynamodb.conditions import Attr
 
 from db import bundles_table
@@ -9,6 +11,18 @@ logger = logging.getLogger()
 logger.setLevel(logging.INFO)
 
 
+# Convert DynamoDB Decimal values into JSON-compatible numbers.
+def json_serializer(value):
+    if isinstance(value, Decimal):
+        if value % 1 == 0:
+            return int(value)
+        return float(value)
+
+    raise TypeError(
+        f"Unsupported JSON value: {type(value).__name__}"
+    )
+
+
 # Create a consistent JSON response for the API.
 def response(status_code, body):
     return {
@@ -16,7 +30,7 @@ def response(status_code, body):
         "headers": {
             "Content-Type": "application/json"
         },
-        "body": json.dumps(body)
+        "body": json.dumps(body, default=json_serializer)
     }
 
 
@@ -40,7 +54,7 @@ def lambda_handler(event, context):
                 Attr("collectionPoint").eq(collection_point)
             )
 
-        # Scan DynamoDB to retrieve the available bundle records.
+        # Scan DynamoDB to retrieve bundle records.
         scan_params = {}
 
         if filters:

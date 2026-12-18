@@ -24,11 +24,18 @@ def response(status_code, body):
 # Validate and save a new shelter request in DynamoDB.
 def lambda_handler(event, context):
     try:
-        # Read the request body.
+        # Read and validate the request body.
         try:
             body = json.loads(event.get("body") or "{}")
         except (json.JSONDecodeError, TypeError):
             return response(400, {"error": "Invalid JSON request body."})
+
+        # Ensure the body is a JSON object.
+        if not isinstance(body, dict):
+            return response(
+                400,
+                {"error": "Request body must be a JSON object."}
+            )
 
         shelter_name = body.get("shelterName")
         item_type = body.get("itemType")
