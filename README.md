@@ -93,7 +93,7 @@ Blanket Run follows a serverless-oriented architecture using AWS services, with 
 ### System Architecture
 
 <p align = center>
-    <img width="1422" height="1868" alt="mermaid-diagram (10)" src="https://github.com/user-attachments/assets/447e06d1-931e-44d4-9cba-45e580329b99" />
+  <img width="1920" height="1700" alt="architecture-diagram" src="https://github.com/user-attachments/assets/700ceb26-3c6a-4905-ba77-76a158231c0b" />
 </p>
 
 
@@ -468,12 +468,10 @@ Project Repository: [Blanket Run](https://github.com/RagaSandhiya05/blanket-run)
 
 ---
 
-<p align="center">   <strong>Built with purpose. Powered by technology. Driven by community. ❤️</strong> </p>
+<p align="center">   <strong><i>Built with purpose. Powered by technology. Driven by community. ❤️</strong></i> </p>
 
 ---
 
-<p align="center">
-  <strong><i>This project was developed as part of <a href="https://www.wemakedevs.org/aws/winter">WeMakeDevs AWS Winter</a>.</strong></i>
-</p>
+This project was developed as part of <a href="https://www.wemakedevs.org/aws/winter">WeMakeDevs AWS Winter</a>.
 
 ---
