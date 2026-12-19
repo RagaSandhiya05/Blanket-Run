@@ -1,4 +1,4 @@
-/*   BLANKET RUN - LOGIN PAGE INTERACTIONS */
+/* BLANKET RUN - LOGIN PAGE INTERACTIONS */
 
 document.addEventListener("DOMContentLoaded", () => {
     const loginForm = document.getElementById("login-form");
@@ -7,7 +7,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const togglePassword = document.getElementById("toggle-password");
     const loginMessage = document.getElementById("login-message");
 
-    // Show or hide password
+    // Redirect users who already have a demo session.
+    if (sessionStorage.getItem("blanketRunDemoAuthenticated") === "true") {
+        window.location.replace("index.html");
+        return;
+    }
+
+    // Show or hide password.
     if (togglePassword && passwordInput) {
         togglePassword.addEventListener("click", () => {
             const isPassword = passwordInput.type === "password";
@@ -17,7 +23,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Handle login form validation
+    // Handle demo login form.
     if (loginForm) {
         loginForm.addEventListener("submit", (event) => {
             event.preventDefault();
@@ -48,9 +54,15 @@ document.addEventListener("DOMContentLoaded", () => {
                 return;
             }
 
+            // DEMO ONLY: This is not real authentication.
+            sessionStorage.setItem("blanketRunDemoAuthenticated", "true");
+
             loginMessage.style.color = "#20c9b0";
-            loginMessage.textContent =
-                "Form validation successful. Authentication will be enabled after Cognito integration.";
+            loginMessage.textContent = "Login successful! Redirecting...";
+
+            window.setTimeout(() => {
+                window.location.replace("index.html");
+            }, 600);
         });
     }
 });

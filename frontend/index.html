@@ -4,14 +4,30 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="Blanket Run - Connecting donations, volunteers and shelters to bring warmth to communities.">
+    <meta
+        name="description"
+        content="Blanket Run - Connecting donations, volunteers and shelters to bring warmth to communities."
+    >
 
     <title>Blanket Run | Community Dashboard</title>
+
+    <!-- Demo Login Protection -->
+    <script>
+        if (
+            sessionStorage.getItem("blanketRunDemoAuthenticated") !== "true"
+        ) {
+            window.location.replace("login.html");
+        }
+    </script>
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
 
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -31,6 +47,7 @@
                 <div class="brand-icon">
                     <i data-lucide="heart-handshake"></i>
                 </div>
+
                 <div>
                     <h2>Blanket<span>Run</span></h2>
                     <p>COMMUNITY CARE</p>
@@ -41,6 +58,7 @@
                 <p class="sidebar-heading">MAIN MENU</p>
 
                 <nav class="sidebar-nav">
+
                     <a href="#overview" class="nav-link active">
                         <i data-lucide="layout-dashboard"></i>
                         <span>Overview</span>
@@ -60,10 +78,12 @@
                         <i data-lucide="activity"></i>
                         <span>Recent Activity</span>
                     </a>
+
                 </nav>
             </div>
 
             <div class="sidebar-bottom">
+
                 <div class="sidebar-message">
                     <i data-lucide="heart"></i>
                     <p>Small acts of kindness create a warmer world.</p>
@@ -71,12 +91,15 @@
 
                 <div class="profile">
                     <div class="profile-avatar">V</div>
+
                     <div class="profile-info">
                         <h4>Community Volunteer</h4>
                         <p>Making a difference</p>
                     </div>
+
                     <i data-lucide="more-horizontal"></i>
                 </div>
+
             </div>
 
         </aside>
@@ -95,6 +118,7 @@
                 </div>
 
                 <div class="topbar-actions">
+
                     <div class="live-status">
                         <span class="status-dot"></span>
                         Live Dashboard
@@ -103,6 +127,7 @@
                     <button class="icon-button" aria-label="Notifications">
                         <i data-lucide="bell"></i>
                     </button>
+
                 </div>
 
             </header>
@@ -112,9 +137,12 @@
             <section id="overview" class="dashboard-section">
 
                 <div class="welcome-section">
+
                     <div>
                         <p class="eyebrow">COMMUNITY IMPACT DASHBOARD</p>
+
                         <h1>Bringing warmth, <span>together.</span></h1>
+
                         <p class="welcome-description">
                             Every donation makes a difference. Let's help
                             more families stay warm this winter.
@@ -125,6 +153,7 @@
                         <i data-lucide="calendar-days"></i>
                         <span id="current-date">Today</span>
                     </div>
+
                 </div>
 
 
@@ -135,33 +164,40 @@
                         <div class="stat-icon teal">
                             <i data-lucide="package"></i>
                         </div>
+
                         <p>Available Bundles</p>
                         <h2 id="available-count">--</h2>
                         <span>Ready for collection</span>
                     </div>
 
+
                     <div class="stat-card">
                         <div class="stat-icon purple">
                             <i data-lucide="hand-heart"></i>
                         </div>
+
                         <p>Successful Claims</p>
                         <h2 id="claimed-count">--</h2>
                         <span>Bundles claimed</span>
                     </div>
 
+
                     <div class="stat-card">
                         <div class="stat-icon orange">
                             <i data-lucide="house"></i>
                         </div>
+
                         <p>Shelter Requests</p>
                         <h2 id="request-count">--</h2>
                         <span>Communities needing help</span>
                     </div>
 
+
                     <div class="stat-card">
                         <div class="stat-icon blue">
                             <i data-lucide="users"></i>
                         </div>
+
                         <p>Community Impact</p>
                         <h2 id="community-count">--</h2>
                         <span>Volunteer claims recorded</span>
@@ -174,6 +210,7 @@
                 <section class="hero-banner">
 
                     <div class="hero-content">
+
                         <span class="hero-tag">
                             <i data-lucide="heart"></i>
                             WINTER CARE INITIATIVE
@@ -190,6 +227,7 @@
                             Explore Donations
                             <i data-lucide="arrow-right"></i>
                         </a>
+
                     </div>
 
                     <div class="hero-decoration">
@@ -203,6 +241,7 @@
                 <section id="bundles" class="content-section">
 
                     <div class="section-header">
+
                         <div>
                             <p class="eyebrow">MAKE A DIFFERENCE</p>
                             <h2>Available Bundles</h2>
@@ -213,13 +252,16 @@
                             <i data-lucide="refresh-cw"></i>
                             Refresh
                         </button>
+
                     </div>
 
                     <div id="bundles-container" class="bundles-grid">
+
                         <div class="loading-state">
                             <i data-lucide="loader-circle"></i>
                             <p>Loading available bundles...</p>
                         </div>
+
                     </div>
 
                     <div id="bundles-message" class="message-area"></div>
@@ -234,18 +276,22 @@
                     <section id="shelters" class="panel">
 
                         <div class="panel-header">
+
                             <div>
                                 <p class="eyebrow">COMMUNITY NEEDS</p>
                                 <h2>Shelter Requests</h2>
                             </div>
 
                             <i data-lucide="house" class="panel-icon"></i>
+
                         </div>
 
                         <div id="shelter-requests-container">
+
                             <div class="loading-state">
                                 <p>Loading shelter requests...</p>
                             </div>
+
                         </div>
 
                         <div class="form-divider"></div>
@@ -256,6 +302,7 @@
 
                             <div class="form-group">
                                 <label for="shelter-name">Shelter Name</label>
+
                                 <input
                                     type="text"
                                     id="shelter-name"
@@ -269,7 +316,12 @@
 
                                 <div class="form-group">
                                     <label for="item-type">Item Type</label>
-                                    <select id="item-type" name="itemType" required>
+
+                                    <select
+                                        id="item-type"
+                                        name="itemType"
+                                        required
+                                    >
                                         <option value="">Select item</option>
                                         <option value="Blankets">Blankets</option>
                                         <option value="Winter Jackets">Winter Jackets</option>
@@ -279,6 +331,7 @@
 
                                 <div class="form-group">
                                     <label for="quantity-needed">Quantity</label>
+
                                     <input
                                         type="number"
                                         id="quantity-needed"
@@ -297,7 +350,10 @@
                                 <i data-lucide="arrow-right"></i>
                             </button>
 
-                            <div id="shelter-form-message" class="message-area"></div>
+                            <div
+                                id="shelter-form-message"
+                                class="message-area"
+                            ></div>
 
                         </form>
 
@@ -308,18 +364,22 @@
                     <section id="activity" class="panel">
 
                         <div class="panel-header">
+
                             <div>
                                 <p class="eyebrow">COMMUNITY CONTRIBUTIONS</p>
                                 <h2>Recent Activity</h2>
                             </div>
 
                             <i data-lucide="activity" class="panel-icon"></i>
+
                         </div>
 
                         <div id="recent-claims-container">
+
                             <div class="loading-state">
                                 <p>Loading recent activity...</p>
                             </div>
+
                         </div>
 
                     </section>
@@ -329,6 +389,7 @@
 
                 <!-- FOOTER -->
                 <footer class="footer">
+
                     <p>
                         Made with
                         <i data-lucide="heart"></i>
@@ -336,6 +397,7 @@
                     </p>
 
                     <span>Blanket Run &copy; 2026</span>
+
                 </footer>
 
             </section>
@@ -365,7 +427,9 @@
 
             <h2>Claim This Bundle</h2>
 
-            <p>You're one step closer to making someone's day warmer.</p>
+            <p>
+                You're one step closer to making someone's day warmer.
+            </p>
 
             <form id="claim-form">
 
@@ -373,6 +437,7 @@
 
                 <div class="form-group">
                     <label for="volunteer-name">Volunteer Name</label>
+
                     <input
                         type="text"
                         id="volunteer-name"
@@ -383,6 +448,7 @@
 
                 <div class="form-group">
                     <label for="pickup-time">Preferred Pickup Time</label>
+
                     <input
                         type="text"
                         id="pickup-time"
@@ -396,7 +462,10 @@
                     <i data-lucide="check-circle"></i>
                 </button>
 
-                <div id="claim-form-message" class="message-area"></div>
+                <div
+                    id="claim-form-message"
+                    class="message-area"
+                ></div>
 
             </form>
 
@@ -408,7 +477,7 @@
     <!-- JavaScript -->
     <script src="app.js"></script>
 
-    <!-- Initialize icons -->
+    <!-- Initialize Icons -->
     <script>
         lucide.createIcons();
     </script>
