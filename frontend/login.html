@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Sign in to Blanket Run and help bring warmth to communities.">
+
+    <title>Sign In | Blanket Run</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+
+    <main class="login-page">
+
+        <section class="login-brand-panel">
+
+            <a href="index.html" class="brand">
+                <div class="brand-icon">B</div>
+                <div>
+                    <h2>BlanketRun</h2>
+                    <span>COMMUNITY CARE</span>
+                </div>
+            </a>
+
+            <div class="brand-content">
+                <span class="eyebrow">WARMTH STARTS WITH YOU</span>
+
+                <h1>Together, we can make every winter warmer.</h1>
+
+                <p>
+                    Connecting generous hearts with communities
+                    that need warmth, care and support.
+                </p>
+
+                <div class="login-illustration">
+                    <div class="illustration-circle">
+                        <span>❄</span>
+                    </div>
+                    <div class="illustration-card">
+                        <span>♡</span>
+                        <p>Small acts of kindness create a warmer world.</p>
+                    </div>
+                </div>
+            </div>
+
+            <p class="brand-footer">
+                Made with ♡ for a warmer tomorrow.
+            </p>
+
+        </section>
+
+
+        <section class="login-form-panel">
+
+            <div class="login-form-container">
+
+                <div class="mobile-brand">
+                    <div class="brand-icon">B</div>
+                    <h2>BlanketRun</h2>
+                </div>
+
+                <span class="form-eyebrow">WELCOME BACK</span>
+
+                <h1>Sign in to your account</h1>
+
+                <p class="form-description">
+                    Continue making a difference in your community.
+                </p>
+
+                <form id="login-form">
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email address"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+
+                        <div class="password-wrapper">
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                id="toggle-password"
+                                aria-label="Show password"
+                            >
+                                Show
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="remember-option">
+                            <input type="checkbox" id="remember-me">
+                            <span>Remember me</span>
+                        </label>
+
+                        <a href="#" id="forgot-password">
+                            Forgot password?
+                        </a>
+                    </div>
+
+                    <button type="submit" class="login-button">
+                        Sign In
+                        <span>→</span>
+                    </button>
+
+                    <p id="login-message" role="status" aria-live="polite"></p>
+
+                </form>
+
+                <div class="login-divider">
+                    <span>COMMUNITY FIRST</span>
+                </div>
+
+                <p class="login-note">
+                    Every contribution brings us one step closer
+                    to a warmer tomorrow.
+                </p>
+
+                <a href="index.html" class="back-link">
+                    ← Back to dashboard preview
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="login.js"></script>
+
+</body>
+</html>
