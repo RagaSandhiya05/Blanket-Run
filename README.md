@@ -1,16 +1,16 @@
 # 🧣 Blanket Run — Community Blanket Distribution Platform
 
-\<p align="center">
-&#x20; \<strong>Connecting donations, volunteers, and shelters to bring warmth to communities.\</strong>
-\</p>
+<p align="center">
+&#x20; <strong>Connecting donations, volunteers, and shelters to bring warmth to communities.</strong>
+</p>
 
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/Python-3.12-blue?logo=python&logoColor=white](https://img.shields.io/badge/Python-3.12-blue?logo=python\&logoColor=white)" alt="Python 3.12" />
-&#x20; \<img src="[https://img.shields.io/badge/AWS-SAM-orange?logo=amazonaws&logoColor=white](https://img.shields.io/badge/AWS-SAM-orange?logo=amazonaws\&logoColor=white)" alt="AWS SAM" />
-&#x20; \<img src="[https://img.shields.io/badge/Amazon-DynamoDB-4053D6?logo=amazondynamodb&logoColor=white](https://img.shields.io/badge/Amazon-DynamoDB-4053D6?logo=amazondynamodb\&logoColor=white)" alt="DynamoDB" />
-&#x20; \<img src="[https://img.shields.io/badge/Frontend-HTML%20%7C%20CSS%20%7C%20JavaScript-E34F26?logo=html5&logoColor=white](https://img.shields.io/badge/Frontend-HTML%20%7C%20CSS%20%7C%20JavaScript-E34F26?logo=html5\&logoColor=white)" alt="Frontend" />
-&#x20; \<img src="[https://img.shields.io/badge/Status-Locally%20Tested-success](https://img.shields.io/badge/Status-Locally%20Tested-success)" alt="Locally Tested" />
-\</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.12-blue?logo=python&logoColor=white" alt="Python 3.12" />
+  <img src="https://img.shields.io/badge/AWS-SAM-orange?logo=amazonaws&logoColor=white" alt="AWS SAM" />
+  <img src="https://img.shields.io/badge/Amazon-DynamoDB-4053D6?logo=amazondynamodb&logoColor=white" alt="DynamoDB" />
+  <img src="https://img.shields.io/badge/Frontend-HTML%20%7C%20CSS%20%7C%20JavaScript-E34F26?logo=html5&logoColor=white" alt="Frontend" />
+  <img src="https://img.shields.io/badge/Status-Locally%20Tested-success" alt="Locally Tested" />
+</p>
 
 ---
 
@@ -92,20 +92,10 @@ Blanket Run follows a serverless-oriented architecture using AWS services, with 
 
 ### System Architecture
 
-```mermaid
-flowchart TD
-    A["Volunteer / Coordinator"] --> B["Frontend Dashboard"]
-    B --> C["HTML, CSS and JavaScript"]
-    C --> D["API Gateway HTTP API"]
-    D --> E["AWS Lambda Functions"]
-    E --> F["DynamoDB"]
-    F --> G["Bundles Table"]
-    F --> H["Claims Table"]
-    F --> I["Shelter Requests Table"]
+<p align = center>
+    <img width="1422" height="1868" alt="mermaid-diagram (10)" src="https://github.com/user-attachments/assets/447e06d1-931e-44d4-9cba-45e580329b99" />
+</p>
 
-    J["DynamoDB Local"] -. "Local Development" .-> F
-    K["AWS SAM CLI"] -. "Local API Runtime" .-> E
-```
 
 ### Architecture Components
 
@@ -173,36 +163,41 @@ A key reliability consideration is preventing two volunteers from successfully c
 blanket-run/
 │
 ├── backend/
-│   ├── db.py
-│   ├── get_bundles.py
 │   ├── claim_bundle.py
 │   ├── create_shelter_request.py
-│   ├── list_shelter_requests.py
+│   ├── db.py
+│   ├── get_bundles.py
 │   ├── list_claims.py
+│   ├── list_shelter_requests.py
 │   └── requirements.txt
 │
 ├── frontend/
-│   ├── index.html
-│   ├── styles.css
 │   ├── app.js
-│   ├── login.html
+│   ├── index.html
 │   ├── login.css
+│   ├── login.html
 │   ├── login.js
-│   └── assets/
+│   └── styles.css
 │
 ├── seed/
-│   └── [Database seed files]
+│   ├── create_local_tables.py
+│   ├── restore_remaining_bundles.py
+│   ├── restore_test_bundles.py
+│   └── seed_data.py
 │
 ├── tests/
-│   └── [Backend and integration tests]
+│   ├── test_claim_bundle.py
+│   ├── test_concurrent_claim.py
+│   ├── test_create_shelter_request.py
+│   ├── test_get_bundles.py
+│   ├── test_list_claims.py
+│   └── test_list_shelter_requests.py
 │
+├── .gitignore
 ├── env.local.json
-├── template.yaml
 ├── README.md
-└── .gitignore
+└── template.yaml
 ```
-
-> Generated directories such as `.venv/` and `.aws-sam/` are local development artifacts and should not be committed to the repository.
 
 ---
 
@@ -463,7 +458,7 @@ By bringing donation tracking, volunteer claims, and shelter requirements into o
 
 ## 👩‍💻 Developer
 
-**Raga Sandhiya R.**
+**Raga Sandhiya R**
 
 Computer Science and Engineering | AI & Full-Stack Development
 
@@ -473,10 +468,12 @@ Project Repository: [Blanket Run](https://github.com/RagaSandhiya05/blanket-run)
 
 ---
 
-\<p align="center">   \<strong>Built with purpose. Powered by technology. Driven by community. ❤️\</strong> \</p>
+<p align="center">   <strong>Built with purpose. Powered by technology. Driven by community. ❤️</strong> </p>
 
 ---
 
 <p align="center">
-  **This project was developed as part of [WeMakeDevs AWS Winter](https://www.wemakedevs.org/aws/winter).**
+  <strong><i>This project was developed as part of <a href="https://www.wemakedevs.org/aws/winter">WeMakeDevs AWS Winter</a>.</strong></i>
 </p>
+
+---
