@@ -256,6 +256,19 @@ docker run -d `
   -jar DynamoDBLocal.jar -sharedDb
 ```
 
+**What does each part mean?**
+
+| Command | Purpose |
+|---|---|
+| `docker run` | Creates and starts a container |
+| `-d` | Runs in the background |
+| `--name blanket-run-dynamodb` | Assigns a name to the container |
+| `-p 8000:8000` | Maps host port 8000 to container port 8000 |
+| `amazon/dynamodb-local` | Uses the official DynamoDB Local image |
+| `-jar DynamoDBLocal.jar` | Starts DynamoDB Local |
+| `-sharedDb` | Uses a shared database file |
+
+
 Verify the container:
 
 ```powershell
@@ -336,48 +349,39 @@ The application exposes the following HTTP endpoints through AWS SAM.
 
 ### Example 1: Retrieve Donation Bundles
 
-```bash
-curl http://127.0.0.1:3000/bundles
+```powershell
+curl.exe "http://127.0.0.1:3000/bundles"
 ```
 
 ### Example 2: Retrieve Shelter Requests
 
-```bash
-curl http://127.0.0.1:3000/shelter-requests
+```powershell
+curl.exe "http://127.0.0.1:3000/shelter-requests"
 ```
 
 ### Example 3: Retrieve Claims
 
-```bash
-curl http://127.0.0.1:3000/claims
+```powershell
+curl.exe "http://127.0.0.1:3000/claims"
 ```
 
 ### Example 4: Create a Shelter Request
 
-```bash
-curl -X POST http://127.0.0.1:3000/shelter-requests \
-  -H "Content-Type: application/json" \
-  -d '{
-    "shelterName": "Green Valley Shelter",
-    "itemType": "Blankets",
-    "quantityNeeded": 35
-  }'
+```powershell
+curl.exe -X POST "http://127.0.0.1:3000/shelter-requests" `
+  -H "Content-Type: application/json" `
+  -d '{"shelterName":"Green Valley Shelter","itemType":"Blankets","quantityNeeded":35}'
 ```
 
 ### Example 5: Claim a Donation Bundle
 
-```bash
-curl -X POST http://127.0.0.1:3000/bundles/BUNDLE-002/claim \
-  -H "Content-Type: application/json" \
-  -d '{
-    "volunteerName": "Volunteer Example",
-    "pickupTime": "2026-12-20 10:00 AM"
-  }'
+```powershell
+curl.exe -X POST "http://127.0.0.1:3000/bundles/BUNDLE-002/claim" `
+  -H "Content-Type: application/json" `
+  -d '{"volunteerName":"Volunteer Example","pickupTime":"2026-12-20 10:00 AM"}'
 ```
 
-The API validates requests and returns appropriate responses based on whether the operation succeeds, the requested resource exists, or the request conflicts with the current bundle status.
-
-*Note: The example request bodies illustrate the application workflow. Use the exact required fields and formats implemented by the corresponding backend handlers.*
+The API validates incoming requests and returns appropriate responses based on operation success, resource availability, validation errors, and conflicts with the current bundle status.
 
 ---
 
@@ -417,32 +421,23 @@ This helps maintain data consistency during concurrent operations.
 
 Blanket Run is currently developed and validated in a local environment.
 
-The following limitations should be considered:
+- Uses DynamoDB Local and AWS SAM Local instead of deployed cloud services.
+- Does not implement production-grade authentication or role-based access control.
+- Real-world integrations, automated notifications, and production monitoring are not yet implemented.
 
-- The current setup uses local DynamoDB rather than a deployed production database.
-- The API runs through AWS SAM Local during development.
-- The application does not currently implement production-grade authentication or role-based access control.
-- Real-world donor, volunteer, and shelter integrations are not included.
-- Notifications and automated distribution alerts are not implemented.
-- Operational monitoring and production deployment configuration remain future work.
-
-The existing demo sign-in interface should not be treated as secure user authentication.
+**Note:** The demo sign-in interface is for demonstration purposes only and should not be considered secure authentication.
 
 ---
 
 ## 🚀 Future Improvements
 
-Blanket Run can be extended into a more comprehensive community resource coordination platform.
+Blanket Run can be extended with the following enhancements:
 
-Potential improvements include:
-
-- **Secure Authentication:** Integrate Amazon Cognito and role-based access for coordinators and volunteers.
-- **Real-Time Updates:** Introduce live dashboard updates when bundles are claimed or shelter requests are submitted.
-- **Smart Resource Matching:** Match available donation bundles with shelter requirements based on item type, quantity, and location.
-- **Notification System:** Send automated notifications for new requests, successful claims, and pickup updates.
+- **Secure Authentication:** Integrate Amazon Cognito with role-based access.
+- **Real-Time Updates:** Enable live dashboard updates and automated notifications.
+- **Smart Resource Matching:** Match donation bundles with shelter requirements.
 - **Location-Based Coordination:** Add maps and distance-based collection point discovery.
-- **Analytics Dashboard:** Provide insights into distribution performance, resource availability, and community impact.
-- **Cloud Deployment:** Deploy the application using AWS services with appropriate access controls and monitoring.
+- **Cloud Deployment & Analytics:** Deploy using AWS services and introduce distribution analytics.
 
 ---
 
